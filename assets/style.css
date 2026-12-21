@@ -140,3 +140,17 @@ blockquote cite{display:block;margin-top:8px;font:12.5px var(--mono);font-style:
 .callout b{color:var(--accent)}
 @media (max-width:860px){.docbox{grid-template-columns:1fr}.docbox dt{border-bottom:0;padding-bottom:0}}
 @media print{body{background:#fff;color:#000}.bar,footer,.skip{display:none}.cs p,.cs li,td{color:#000}}
+
+/* credit memo */
+.scroll{overflow-x:auto;margin:10px 0 18px}.scroll table{margin:0}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right;padding-right:0;padding-left:18px;font-variant-numeric:tabular-nums}
+td{color:var(--ink2)}td b{color:var(--ink)}
+.live td{color:var(--accent)}
+.stress{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;max-width:42em;font-size:15px}.stress p{grid-column:1/-1;margin:4px 0 12px}.stress input{accent-color:var(--accent);width:100%;min-height:32px}
+.cs .fine{font-size:14px;color:var(--mute)}
+.cite{font:11.5px var(--mono);color:var(--mute);text-decoration:none;margin-left:3px}
+.rules{list-style:none;counter-reset:r;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.rules>li{counter-increment:r;border-bottom:1px solid var(--line);padding:22px 0;max-width:none}
+.rules h3{margin:0 0 12px}.rules h3::before{content:counter(r) ". ";color:var(--accent)}
+.rules dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 18px;margin:0;font-size:15.5px;max-width:42em}.rules dt{font:12px var(--mono);letter-spacing:.06em;color:var(--mute);padding-top:4px}.rules dd{margin:0}
+.src li:target{outline:1px solid var(--accent);outline-offset:4px}.src li,.cs[id]{scroll-margin-top:80px}
