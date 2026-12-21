@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroActions from '../components/HeroActions';
+import WorkShowcase from '../components/WorkShowcase';
+import CapabilitiesAndHistory from '../components/CapabilitiesAndHistory';
+import { PROFILE } from '../data/portfolio';
+---
+<BaseLayout
+  title="Joel Navar — Credit Risk & Regulatory Compliance Analyst"
+  description="Joel Navar — MBA, Credit Risk & Regulatory Compliance Analyst. Underwriting, SEC EDGAR, FCRA, TILA/Reg Z, Reg E, Nacha disputes. San Diego, CA."
+  canonicalPath="/"
+  activeSection="home"
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-white/[0.07] py-12 sm:py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-7">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-center">
+        <div class="min-w-0">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-[#b8c1cf]">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span>{PROFILE.location}</span>
+          </div>
+
+          <h1 class="mt-5 font-serif text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-tight text-[#f4f6f9]">
+            Credit risk, disputes, and underwriting &mdash; grounded in the primary source.
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#b8c1cf]">
+            I work through credit files, lending agreements, statutes, and SEC filings to find where risk actually sits. I have also enforced consumer-credit rights myself, pro&nbsp;se, across small claims, AAA arbitration, state court, and administrative review.
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-[#7b8798]">
+            <span class="rounded border border-white/10 bg-white/[0.02] px-2.5 py-1 text-[#d4b06a]">MBA · William Jewell &rsquo;26</span>
+            <span class="rounded border border-white/10 bg-white/[0.02] px-2.5 py-1">Underwriting &amp; Covenants</span>
+            <span class="rounded border border-white/10 bg-white/[0.02] px-2.5 py-1">Reg E · Reg Z · FCRA · Nacha</span>
+            <span class="rounded border border-white/10 bg-white/[0.02] px-2.5 py-1">Bilingual EN / ES</span>
+          </div>
+
+          <div class="mt-7">
+            <HeroActions client:load />
+          </div>
+        </div>
+
+        <!-- Candidate Dossier Card -->
+        <aside class="surface-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center gap-4">
+            <img
+              src="assets/joel.jpg"
+              alt="Portrait of Joel Navar in a navy suit and purple tie"
+              width="120"
+              height="120"
+              class="h-20 w-20 sm:h-24 sm:w-24 rounded-xl border border-white/15 object-cover shrink-0"
+            />
+            <div class="min-w-0">
+              <p class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#d4b06a]">
+                Candidate Dossier
+              </p>
+              <h2 class="mt-0.5 text-lg font-semibold text-[#f4f6f9] truncate">{PROFILE.name}</h2>
+              <p class="text-xs text-[#b8c1cf]">{PROFILE.title}</p>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-2.5">
+            {PROFILE.metrics.map((m) => (
+              <div class="rounded-xl border border-white/[0.07] bg-[#07090d]/80 p-3">
+                <div class="font-mono text-lg font-semibold tabular text-[#d4b06a]">{m.value}</div>
+                <div class="mt-0.5 text-xs font-medium text-[#f4f6f9] leading-snug">{m.label}</div>
+                <div class="mt-0.5 font-mono text-[10px] text-[#7b8798]">{m.hint}</div>
+              </div>
+            ))}
+          </div>
+
+          <dl class="mt-4 divide-y divide-white/[0.06] border-t border-white/[0.07] text-xs">
+            {PROFILE.credentials.map((c) => (
+              <div class="flex items-center justify-between gap-4 py-2">
+                <dt class="font-mono uppercase tracking-wider text-[#7b8798]">{c.label}</dt>
+                <dd class="text-right font-medium text-[#b8c1cf]">{c.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <div class="mx-auto max-w-6xl px-5 py-14 sm:px-7 sm:py-16 space-y-20">
+    <section id="work" class="prose-section">
+      <WorkShowcase client:load />
+    </section>
+
+    <CapabilitiesAndHistory client:load />
+
+    <!-- Direct Contact Band -->
+    <section id="contact" class="prose-section border-t border-white/[0.07] pt-16 pb-6">
+      <div class="surface-card rounded-2xl p-6 sm:p-10">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#d4b06a]">
+          Next Step
+        </p>
+        <h2 class="mt-2 font-serif text-3xl sm:text-4xl text-[#f4f6f9]">
+          Ready for an interview or technical case walkthrough.
+        </h2>
+        <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#b8c1cf]">
+          San Diego, CA &mdash; open to on-site, hybrid, and remote roles across Credit Risk, Private Credit, Underwriting, Dispute Operations, and Regulatory Compliance.
+        </p>
+        <div class="mt-6">
+          <HeroActions client:load />
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

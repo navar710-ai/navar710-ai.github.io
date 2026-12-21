@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CreditClockTool from '../components/CreditClockTool';
+---
+<BaseLayout
+  title="Credit reporting accuracy — Joel Navar"
+  description="What FCRA and California's CCRAA require of bureaus and furnishers."
+  canonicalPath="/credit-reporting-compliance.html"
+  activeSection="credit-reporting"
+  subNav={[
+    { label: '← All Work', href: 'index.html#work' },
+    { label: 'Clock Simulator', href: '#simulator' },
+    { label: 'Statutory Duties', href: '#duties' },
+    { label: 'Sources', href: '#sources' },
+  ]}
+>
+  <div class="border-b border-white/[0.07] py-10 sm:py-14">
+    <div class="mx-auto max-w-5xl px-5 sm:px-7">
+      <a href="index.html#work" class="inline-flex items-center gap-1.5 font-mono text-xs text-[#7b8798] hover:text-[#d4b06a] transition-colors">
+        ← Back to Featured Work
+      </a>
+      <div class="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#d4b06a]">
+        <span>Artifact 04 · Compliance Workflow</span>
+        <span class="text-white/25">/</span>
+        <span>FCRA · California CCRAA · 12 CFR 1022.42</span>
+      </div>
+      <h1 class="mt-3 font-serif text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[#f4f6f9]">
+        Credit reporting accuracy: what FCRA and California&rsquo;s CCRAA require, and where files break
+      </h1>
+      <p class="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-[#b8c1cf]">
+        A second-line compliance view of the duties that govern credit bureaus and the companies that report to them, the clocks that drive a dispute workflow, and the exceptions worth checking in a tradeline.
+      </p>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-5 py-10 sm:px-7 divide-y divide-white/[0.07]">
+    <section id="simulator" class="prose-section pb-12">
+      <CreditClockTool client:load />
+    </section>
+
+    <section id="duties" class="prose-section py-12 grid gap-6 md:grid-cols-[180px_minmax(0,1fr)]">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-[#7b8798] pt-1">Duties</p>
+      <div class="min-w-0 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl text-[#f4f6f9]">Who owes what</h2>
+        <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0c1017]">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-white/[0.08] font-mono text-[11px] uppercase tracking-wider text-[#7b8798]">
+                <th class="px-4 py-3 text-left">Party</th>
+                <th class="px-4 py-3 text-left">Duty</th>
+                <th class="px-4 py-3 text-left">Authority</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.06] text-[#b8c1cf]">
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">Credit bureau</td><td class="px-4 py-3">Follow reasonable procedures to assure maximum possible accuracy of the information in a report</td><td class="px-4 py-3 font-mono text-xs text-[#d4b06a] whitespace-nowrap">15 U.S.C. § 1681e(b)<br />Cal. Civ. Code § 1785.14(b)</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">Credit bureau</td><td class="px-4 py-3">Reinvestigate a consumer dispute free of charge; delete or modify information found inaccurate, incomplete, or unverifiable</td><td class="px-4 py-3 font-mono text-xs text-[#d4b06a] whitespace-nowrap">15 U.S.C. § 1681i(a)<br />Cal. Civ. Code § 1785.16</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">Furnisher (lender, servicer, collector)</td><td class="px-4 py-3">Do not report information known to be inaccurate; maintain written accuracy-and-integrity policies</td><td class="px-4 py-3 font-mono text-xs text-[#d4b06a] whitespace-nowrap">15 U.S.C. § 1681s-2(a)<br />12 C.F.R. § 1022.42<br />Cal. Civ. Code § 1785.25(a)</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">Furnisher</td><td class="px-4 py-3">After notice of a dispute from a bureau: investigate, review what the bureau sends, report results, and correct other bureaus if the data is wrong</td><td class="px-4 py-3 font-mono text-xs text-[#d4b06a] whitespace-nowrap">15 U.S.C. § 1681s-2(b)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[15.5px] leading-relaxed text-[#b8c1cf]">
+          Enforcement differs by provision. The federal statute removes the private civil remedies for violations of the furnisher accuracy duty in § 1681s-2(a), leaving that to regulators, while the post-dispute duties in § 1681s-2(b) are enforceable by consumers.
+        </p>
+      </div>
+    </section>
+
+    <section class="prose-section py-12 grid gap-6 md:grid-cols-[180px_minmax(0,1fr)]">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-[#7b8798] pt-1">Clocks</p>
+      <div class="min-w-0 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl text-[#f4f6f9]">The timelines a dispute workflow runs on</h2>
+        <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0c1017]">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-white/[0.08] font-mono text-[11px] uppercase tracking-wider text-[#7b8798]">
+                <th class="px-4 py-3 text-left">Step</th>
+                <th class="px-4 py-3 text-left">Federal (FCRA)</th>
+                <th class="px-4 py-3 text-left">California (CCRAA)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.06] text-[#b8c1cf]">
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">Bureau completes reinvestigation</td><td class="px-4 py-3">30 days from receipt; up to 15 more if the consumer sends additional information during the period</td><td class="px-4 py-3">30 <strong class="text-[#d4b06a]">business</strong> days from receipt</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">Bureau notifies the furnisher</td><td class="px-4 py-3">5 business days</td><td class="px-4 py-3">5 business days</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">Result if unverifiable or inaccurate</td><td class="px-4 py-3">Promptly delete or modify</td><td class="px-4 py-3">Promptly add, correct, or delete</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[15.5px] leading-relaxed text-[#b8c1cf]">
+          The California window is measured in business days, so a file can be compliant under one clock and late under the other. A tracker should hold both dates for every dispute.
+        </p>
+      </div>
+    </section>
+
+    <section id="sources" class="prose-section pt-12 grid gap-6 md:grid-cols-[180px_minmax(0,1fr)]">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-[#7b8798] pt-1">Sources</p>
+      <div class="min-w-0 space-y-4">
+        <ul class="space-y-2 font-mono text-xs text-[#b8c1cf]">
+          <li><a href="https://www.law.cornell.edu/uscode/text/15/1681e" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">15 U.S.C. § 1681e — Compliance procedures</a></li>
+          <li><a href="https://www.law.cornell.edu/uscode/text/15/1681i" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">15 U.S.C. § 1681i — Procedure in case of disputed accuracy</a></li>
+          <li><a href="https://www.law.cornell.edu/uscode/text/15/1681s-2" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">15 U.S.C. § 1681s-2 — Responsibilities of furnishers of information</a></li>
+          <li><a href="https://www.law.cornell.edu/uscode/text/15/1681c" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">15 U.S.C. § 1681c — Requirements relating to information contained in consumer reports</a></li>
+          <li><a href="https://www.law.cornell.edu/cfr/text/12/1022.42" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">12 C.F.R. § 1022.42 — Furnisher policies and procedures</a></li>
+          <li>
+            <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1785.14." target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">Cal. Civ. Code § 1785.14</a> ·{' '}
+            <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1785.16." target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">§ 1785.16</a> ·{' '}
+            <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1785.25." target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">§ 1785.25</a>
+          </li>
+        </ul>
+        <p class="border-t border-white/[0.07] pt-4 text-xs leading-relaxed text-[#7b8798]">
+          This brief is an educational summary of public statutes and regulations, not legal advice. Citations were checked against the statutory text in December 2026; confirm current text before relying on it.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

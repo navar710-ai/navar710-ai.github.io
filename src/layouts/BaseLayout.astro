@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import CommandNav from '../components/CommandNav';
+import { PROFILE } from '../data/portfolio';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  activeSection?: 'home' | 'holley' | 'amex' | 'credit-reporting' | 'pro-se';
+  subNav?: Array<{ label: string; href: string }>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  activeSection = 'home',
+  subNav = [],
+} = Astro.props;
+
+const canonicalUrl = `https://navar710-ai.github.io${canonicalPath}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07090d" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={activeSection === 'home' ? 'website' : 'article'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://navar710-ai.github.io/assets/joel.jpg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#07090d] text-[#f4f6f9]">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <CommandNav client:load activeSection={activeSection} subNav={subNav} />
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-white/[0.07] bg-[#07090d] py-8 text-xs text-[#7b8798]">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 sm:px-7">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="font-medium text-[#b8c1cf]">© 2026 {PROFILE.name}</span>
+          <span class="font-mono text-[11px]">San Diego, CA · Credit Risk &amp; Regulatory Compliance · MBA</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a class="hover:text-[#d4b06a] transition-colors" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          <a class="hover:text-[#d4b06a] transition-colors" href={PROFILE.calendly} target="_blank" rel="noopener noreferrer">Calendly</a>
+          <a class="hover:text-[#d4b06a] transition-colors" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="hover:text-[#d4b06a] transition-colors" href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

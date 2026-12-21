@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AmexVisualizer from '../components/AmexVisualizer';
+---
+<BaseLayout
+  title="American Express Credit Account Master Trust — Joel Navar"
+  description="How a credit card securitization is built, from SEC filings."
+  canonicalPath="/amex-trust.html"
+  activeSection="amex"
+  subNav={[
+    { label: '← All Work', href: 'index.html#work' },
+    { label: 'Transfer Map', href: '#structure' },
+    { label: 'Parties', href: '#parties' },
+    { label: 'Takeaways', href: '#takeaways' },
+    { label: 'Sources', href: '#sources' },
+  ]}
+>
+  <div class="border-b border-white/[0.07] py-10 sm:py-14">
+    <div class="mx-auto max-w-5xl px-5 sm:px-7">
+      <a href="index.html#work" class="inline-flex items-center gap-1.5 font-mono text-xs text-[#7b8798] hover:text-[#d4b06a] transition-colors">
+        ← Back to Featured Work
+      </a>
+      <div class="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#d4b06a]">
+        <span>Artifact 03 · Structured Credit</span>
+        <span class="text-white/25">/</span>
+        <span>SEC EDGAR 424B5 · SF-3/A · 10-K</span>
+      </div>
+      <h1 class="mt-3 font-serif text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[#f4f6f9]">
+        How a credit card securitization is built: the American Express Credit Account Master Trust
+      </h1>
+      <p class="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-[#b8c1cf]">
+        A structural read of one master trust, drawn from the offering documents and the parent company&rsquo;s annual report. Every quotation below is taken from an SEC filing listed at the bottom.
+      </p>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-5 py-10 sm:px-7 divide-y divide-white/[0.07]">
+    <section id="structure" class="prose-section pb-12 space-y-6">
+      <AmexVisualizer client:load />
+    </section>
+
+    <section id="parties" class="prose-section py-12 grid gap-6 md:grid-cols-[180px_minmax(0,1fr)]">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-[#7b8798] pt-1">Parties</p>
+      <div class="min-w-0 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl text-[#f4f6f9]">Who does what</h2>
+        <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0c1017]">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-white/[0.08] font-mono text-[11px] uppercase tracking-wider text-[#7b8798]">
+                <th class="px-4 py-3 text-left">Entity</th>
+                <th class="px-4 py-3 text-left">Role</th>
+                <th class="px-4 py-3 text-right">SEC CIK</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.06] text-[#b8c1cf]">
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">American Express National Bank</td><td class="px-4 py-3">Sponsor and originator; issues the card, sells the receivable</td><td class="px-4 py-3 text-right font-mono text-xs">—</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">American Express Receivables Financing Corporation III LLC</td><td class="px-4 py-3">Depositor and transferor</td><td class="px-4 py-3 text-right font-mono text-xs text-[#d4b06a]">0001283434</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">American Express Credit Account Master Trust</td><td class="px-4 py-3">Issuing entity (the &ldquo;Lending Trust&rdquo;)</td><td class="px-4 py-3 text-right font-mono text-xs text-[#d4b06a]">0001003509</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">American Express Travel Related Services Company, Inc.</td><td class="px-4 py-3">Servicer</td><td class="px-4 py-3 text-right font-mono text-xs">—</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">The Bank of New York Mellon</td><td class="px-4 py-3">Trustee</td><td class="px-4 py-3 text-right font-mono text-xs">—</td></tr>
+              <tr><td class="px-4 py-3 text-[#f4f6f9]">American Express Company</td><td class="px-4 py-3">Parent; consolidates the trusts for GAAP</td><td class="px-4 py-3 text-right font-mono text-xs text-[#d4b06a]">0000004962</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm leading-relaxed text-[#b8c1cf]">
+          A separate vehicle, <strong class="text-[#f4f6f9]">American Express Issuance Trust II</strong> (the &ldquo;Charge Trust&rdquo;), securitizes charge card receivables. Before analyzing performance, confirm which product and which trust a pool belongs to.
+        </p>
+      </div>
+    </section>
+
+    <section id="takeaways" class="prose-section py-12 grid gap-6 md:grid-cols-[180px_minmax(0,1fr)]">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-[#7b8798] pt-1">Why it matters</p>
+      <div class="min-w-0 space-y-4">
+        <h2 class="font-serif text-2xl sm:text-3xl text-[#f4f6f9]">What a credit analyst takes from it</h2>
+        <ul class="space-y-3 text-[15.5px] leading-relaxed text-[#b8c1cf] list-disc pl-5">
+          <li><strong class="text-[#f4f6f9]">Legal form and accounting form can differ.</strong> A true sale for legal purposes and consolidation for accounting purposes can both be presented for the same pool. An analyst should read both, and note the stated fallback that a transfer could be recharacterized as a security interest.</li>
+          <li><strong class="text-[#f4f6f9]">Funding and leverage read differently once the trusts are consolidated.</strong> Asset-backed funding appears as liabilities on the parent&rsquo;s balance sheet, which matters when comparing funding mix across issuers.</li>
+          <li><strong class="text-[#f4f6f9]">The credit risk is the underlying cardmember portfolio.</strong> Pool performance is tracked through the trust&rsquo;s periodic filings, so the right question is always which pool, which series, and which product.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sources" class="prose-section pt-12 grid gap-6 md:grid-cols-[180px_minmax(0,1fr)]">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-[#7b8798] pt-1">Sources</p>
+      <div class="min-w-0 space-y-4">
+        <ul class="space-y-2 font-mono text-xs text-[#b8c1cf]">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1003509/000119312525160040/d938410d424b5.htm" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">AMEX Credit Account Master Trust — Prospectus supplement (424B5), July 2025</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1003509/000119312525287427/d12556dsf3a.htm" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">AMEX Credit Account Master Trust — Form SF-3/A, November 2025</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1003509/000110465926032692/tm269166-1_10k.htm" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">AMEX Credit Account Master Trust — Form 10-K, fiscal year 2025</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/4962/000000496224000013/axp-20231231.htm" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-[#d4b06a]">American Express Company — Form 10-K, fiscal year 2023</a></li>
+        </ul>
+        <p class="border-t border-white/[0.07] pt-4 text-xs leading-relaxed text-[#7b8798]">
+          This brief is an educational reading of public filings, not legal, accounting, or investment advice. Quotations were checked against the filings in December 2026. Section references and filing dates should be confirmed on EDGAR before being relied on.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
